@@ -1,0 +1,30 @@
+import Foundation
+
+//  Errors
+enum NetworkError: Error {
+    case noData
+    case invalidURL
+    case decodingError
+}
+
+//  Main class
+final class NetworkManager {
+    static let networkManager = NetworkManager()
+    
+    private init() {}
+    
+    //  Parse Courses
+    func fetchCourses() async throws -> [Course] {
+        guard let url = URL(string: API.courseURL.rawValue) else {
+            throw NetworkError.invalidURL
+        }
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        guard let courses = try? decoder.decode([Course].self, from: data) else {
+            throw NetworkError.decodingError
+        }
+        return courses
+    }
+}
+
