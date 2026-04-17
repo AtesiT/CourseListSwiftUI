@@ -9,7 +9,7 @@ enum NetworkError: Error {
 
 //  Main class
 final class NetworkManager {
-    static let networkManager = NetworkManager()
+    static let shared = NetworkManager()
     
     private init() {}
     
@@ -33,5 +33,9 @@ final class NetworkManager {
         guard let imageData = try? Data(contentsOf: imageURL) else { throw NetworkError.noData }
         return imageData
     }
+}
+
+enum API: String {
+    case courseURL = "https://dummyjson.com/users"
 }
 
