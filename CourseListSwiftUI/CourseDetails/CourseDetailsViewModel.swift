@@ -5,6 +5,19 @@ class CourseDetailsViewModel {
         course.name
     }
     
+    var imageData: Data {
+        var imageData = Data()
+        
+        //  Так как функция fetchImage "выбрасывает" фото, то нам необходимо использовать блок do catch
+        do {
+            imageData = try NetworkManager.shared.fetchImageData(from: course.image)
+        } catch {
+            print(error)
+        }
+        
+        return imageData
+    }
+    
     private let course: Course
     
     init(course: Course) {

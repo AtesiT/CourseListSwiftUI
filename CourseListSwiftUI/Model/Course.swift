@@ -8,9 +8,9 @@ struct Course: Decodable {
     let name: String
     let lastName: String
     let age: Int
-    let image: URL
+    let image: String
     
     static func getCourse() -> Course {
-        Course(name: "Name", lastName: "Surname", age: 20, image: URL(string: "https://dummyjson.com/icon/emilys/128")!)
+        Course(name: "Name", lastName: "Surname", age: 20, image: "https://dummyjson.com/icon/emilys/128")
     }
 }
