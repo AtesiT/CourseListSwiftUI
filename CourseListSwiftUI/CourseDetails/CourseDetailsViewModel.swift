@@ -26,10 +26,22 @@ class CourseDetailsViewModel {
         "Number of tests: \(course.lastName)"
     }
 
+    var isFavorite: Bool {
+        didSet {
+            //  DataManager мы пока не создавали
+            DataManager.shared.saveFavoriteStatus(for: course.name, with: isFavorite)
+        }
+    }
     
     private let course: Course
     
     init(course: Course) {
         self.course = course
+        //  DataManager ещё не создали мы
+        isFavorite = DataManager.shared.loadFavoriteStatus(for: course.name)
+    }
+    
+    func favoriteButtonPressed() {
+        isFavorite.toggle()
     }
 }

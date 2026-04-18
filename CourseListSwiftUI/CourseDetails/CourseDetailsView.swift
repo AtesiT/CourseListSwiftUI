@@ -8,18 +8,39 @@ struct CourseDetailsView: View {
             Text(viewModel.courseName)
                 .font(.largeTitle)
             VStack(alignment: .leading, spacing: 20) {
-                CourseImage(
-                    imageData: viewModel.imageData,
-                    imageSize: CGSize(width: 230, height: 180),
-                    cornerRadius: 30,
-                    shadowIsOn: true
-                )
+                ZStack {
+                    CourseImage(
+                        imageData: viewModel.imageData,
+                        imageSize: CGSize(width: 230, height: 180),
+                        cornerRadius: 30,
+                        shadowIsOn: true
+                    )
+                    FavoriteStatusButton(isFavorite: viewModel.isFavorite) {
+                        viewModel.favoriteButtonPressed()
+                    }
+                    .offset(x: 115, y: 60)
+                }
                 Text(viewModel.numberOfLessons)
                     .font(.headline)
                 Text(viewModel.numberOfTests)
                     .font(.headline)
             }
              Spacer()
+        }
+    }
+}
+
+struct FavoriteStatusButton: View {
+    var isFavorite: Bool
+    var action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "heart.fill")
+                .resizable()
+                .frame(width: 30, height: 30)
+                .foregroundColor(isFavorite ? .red : .gray)
+            
         }
     }
 }
