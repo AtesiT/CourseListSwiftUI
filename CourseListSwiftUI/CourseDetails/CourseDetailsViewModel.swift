@@ -18,6 +18,15 @@ class CourseDetailsViewModel {
         return imageData
     }
     
+    var numberOfLessons: String {
+        "Number of lessons: \(course.name)"
+    }
+    
+    var numberOfTests: String {
+        "Number of tests: \(course.lastName)"
+    }
+
+    
     private let course: Course
     
     init(course: Course) {
