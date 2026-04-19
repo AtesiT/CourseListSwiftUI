@@ -5,17 +5,27 @@ struct CourseListView: View {
     
     var body: some View {
         NavigationView {
-            ScrollView {
-                ForEach(viewModel.rows, id: \.name) { course in
-                    Text(course.name)
+            List(viewModel.rows, id: \.courseName) { courseDetailsViewModel in
+//                Text(courseDetailsViewModel.courseName)
+                NavigationLink(destination: CourseDetailsView(viewModel: courseDetailsViewModel)) {
+                    RowView(viewModel: courseDetailsViewModel)
                 }
             }
-            .navigationBarTitle("Course")
-            .navigationBarItems(trailing: Button("Fetch Data") {
-                Task {
-                    await viewModel.fetchDataPressed()
-                }
-            })
+            .navigationTitle("Courses")
+//            ScrollView {
+//                ForEach(viewModel.rows, id: \.name) { course in
+//                    Text(course.name)
+//                }
+//            }
+//            .navigationBarTitle("Course")
+//            .navigationBarItems(trailing: Button("Fetch Data") {
+//                Task {
+//                    await viewModel.fetchDataPressed()
+//                }
+//            })
+        }
+        .task {
+            await viewModel.fetchCourses()
         }
     }
 }
