@@ -1,6 +1,6 @@
 import SwiftUI
 
-class CourseDetailsViewModel {
+class CourseDetailsViewModel: ObservableObject {
     var courseName: String {
         course.name
     }
@@ -26,7 +26,7 @@ class CourseDetailsViewModel {
         "Number of tests: \(course.lastName)"
     }
 
-    var isFavorite: Bool {
+    @Published var isFavorite: Bool {
         didSet {
             //  DataManager мы пока не создавали
             DataManager.shared.saveFavoriteStatus(for: course.name, with: isFavorite)

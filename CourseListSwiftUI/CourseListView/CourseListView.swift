@@ -6,7 +6,7 @@ struct CourseListView: View {
     var body: some View {
         NavigationView {
             ScrollView {
-                ForEach(viewModel.courses, id: \.name) { course in
+                ForEach(viewModel.rows, id: \.name) { course in
                     Text(course.name)
                 }
             }

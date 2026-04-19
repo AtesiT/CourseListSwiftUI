@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CourseDetailsView: View {
-    var viewModel: CourseDetailsViewModel
+    @StateObject var viewModel: CourseDetailsViewModel
     
     var body: some View {
         VStack {
